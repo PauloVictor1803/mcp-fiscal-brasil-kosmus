@@ -152,48 +152,105 @@ def note_dates(text):
         end = datetime.strptime('.'.join(interval.groups()[3:]), '%d.%m.%y' if len(interval[6]) == 2 else '%d.%m.%Y').date()
     return start, end
 
-def parse_cest(document, reference):
-    tables = document.find_all('table')
-    main = []
-    for table in tables:
-        previous = ' '.join(p.get_text(' ', strip=True) for p in table.find_all_previous('p', limit=4))
-        if 'ANEXO XXVII' in previous: break  # exemplos/exceções e retificações não são novos cadastros
-        main.append(table)
-    if len(main) != 26: raise ValueError(f'Estrutura CEST mudou: {len(main)} tabelas principais')
+ANEXOS_CEST = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII',
+    'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII', 'XXIV', 'XXV', 'XXVI']
+
+def cest_annexes(document):
+    """Agrupa as tabelas por anexo, com a vigência escrita antes de cada uma.
+
+    O CONFAZ publica a redação futura de um anexo ao lado da atual, em outra
+    tabela. A vigência vem no parágrafo anterior ao título, nunca da cor ou classe.
+    """
+    annexes, pending = {}, []
+    for element in document.find_all(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table']):
+        if element.find_parent('table'): continue
+        if element.name != 'table':
+            pending.append(clean(element.get_text(' ', strip=True)))
+            continue
+        table, before, pending = element, pending, []  # só o texto entre esta tabela e a anterior
+        titles = [m[1] for t in before if (m := re.match(r'ANEXO ([IVXL]+)\s*(?:[-–:.]|$)', t.upper()))]
+        annex = titles[-1] if titles else None
+        if annex == 'XXVII': break  # exemplos/exceções e retificações não são novos cadastros
+        if annex not in ANEXOS_CEST: raise ValueError(f'Estrutura CEST mudou: tabela sem anexo conhecido ({annex})')
+        start = end = None
+        # O Anexo I vem depois do texto do convênio, que tem notas próprias das cláusulas.
+        # Nota de item, título ou cláusula fora da tabela não muda a vigência do anexo.
+        notes = [] if annex == 'I' else [t for t in before if 'efeitos' in t.lower()
+            and not re.search(r'\b(?:item|itens|título|cláusula|parágrafo)\b', t, re.I)]
+        if len(notes) > 1: raise ValueError(f'Vigência ambígua no Anexo {annex}: {notes}')
+        if notes:
+            start, end = note_dates(notes[0])
+            if not start and not end: raise ValueError(f'Vigência não reconhecida no Anexo {annex}: {notes[0][:220]}')
+        annexes.setdefault(annex, []).append((table, start, end))
+    if list(annexes) != ANEXOS_CEST:
+        raise ValueError(f'Estrutura CEST mudou: {len(annexes)} anexos principais')
+    return annexes
+
+def parse_cest_table(table, reference):
     rows, future = {}, {}
-    for table in main[1:]:  # primeiro quadro apenas lista segmentos
+    note = ''
+    for tr in table.find_all('tr'):
+        cells = [clean(c.get_text(' ', strip=True)) for c in tr.find_all('td', recursive=False)]
+        if len(cells) < 4 or not re.fullmatch(r'\d{2}\.\d{3}\.\d{2}', cells[1]):
+            if any('efeitos' in c.lower() or 'revogad' in c.lower() for c in cells): note = ' '.join(cells)
+            continue
+        # Algumas linhas oficiais têm uma quinta célula vazia de formatação.
+        if any(cells[4:]): raise ValueError(f'Colunas inesperadas CEST: {cells[1]}')
+        code = cells[1].replace('.', '')
+        start, end = note_dates(note)
+        no_effect = 'sem efeitos' in note.lower()
         note = ''
-        for tr in table.find_all('tr'):
-            cells = [clean(c.get_text(' ', strip=True)) for c in tr.find_all('td', recursive=False)]
-            if len(cells) < 4 or not re.fullmatch(r'\d{2}\.\d{3}\.\d{2}', cells[1]):
-                if any('efeitos' in c.lower() or 'revogad' in c.lower() for c in cells): note = ' '.join(cells)
-                continue
-            # Algumas linhas oficiais têm uma quinta célula vazia de formatação.
-            if any(cells[4:]): raise ValueError(f'Colunas inesperadas CEST: {cells[1]}')
-            code = cells[1].replace('.', '')
-            start, end = note_dates(note)
-            no_effect = 'sem efeitos' in note.lower()
-            note = ''
-            if no_effect or (end and end < reference): continue
+        if no_effect or (end and end < reference): continue
+        if start and start > reference:
+            future.setdefault(code, {'status': 'vigencia_futura', 'inicio': start.isoformat()})
+            continue
+        if code in rows: continue  # consolidado: redação atual vem antes das versões anteriores
+        description = cells[3]
+        if 'revogad' in (cells[2] + description).lower():
+            rows[code] = {'status': 'revogado'}
+            continue
+        ncms = re.findall(r'\b(?:\d{8}|\d{4}(?:\.\d{1,2}){0,2})\b', cells[2])
+        if not description: raise ValueError(f'Registro CEST incompleto: {code}')
+        rows[code] = {'descricao': description, 'ncm_sh': list(dict.fromkeys(ncms)),
+                     'ncm_sh_texto_fonte': cells[2], 'status': 'ativo'}
+        if start: rows[code]['inicio'] = start.isoformat()
+        if end: rows[code]['fim'] = end.isoformat()
+        if cells[2] and not ncms:
+            # Erro tipográfico presente no próprio texto oficial: não inventar
+            # prefixos nem substituir a consulta Siscomex existente.
+            rows[code]['ncm_sh_requer_conferencia'] = True
+    return rows, future
+
+def parse_cest(document, reference):
+    rows, future, closed = {}, {}, {}
+    for annex, versions in cest_annexes(document).items():
+        if annex == 'I': continue  # primeiro quadro apenas lista segmentos
+        current = [v for v in versions if not (v[1] and v[1] > reference) and not (v[2] and v[2] < reference)]
+        if len(current) != 1:
+            raise ValueError(f'Anexo {annex} com {len(current)} redações vigentes em {reference}')
+        for table, start, end in versions:
             if start and start > reference:
-                future.setdefault(code, {'status': 'vigencia_futura', 'inicio': start.isoformat()})
-                continue
-            if code in rows: continue  # consolidado: redação atual vem antes das versões anteriores
-            description = cells[3]
-            if 'revogad' in (cells[2] + description).lower():
-                rows[code] = {'status': 'revogado'}
-                continue
-            ncms = re.findall(r'\b(?:\d{8}|\d{4}(?:\.\d{1,2}){0,2})\b', cells[2])
-            if not description: raise ValueError(f'Registro CEST incompleto: {code}')
-            rows[code] = {'descricao': description, 'ncm_sh': list(dict.fromkeys(ncms)),
-                         'ncm_sh_texto_fonte': cells[2], 'status': 'ativo'}
-            if start: rows[code]['inicio'] = start.isoformat()
-            if end: rows[code]['fim'] = end.isoformat()
-            if cells[2] and not ncms:
-                # Erro tipográfico presente no próprio texto oficial: não inventar
-                # prefixos nem substituir a consulta Siscomex existente.
-                rows[code]['ncm_sh_requer_conferencia'] = True
-    for code, row in future.items(): rows.setdefault(code, row)
+                for code, row in parse_cest_table(table, start)[0].items():
+                    if row['status'] == 'ativo':
+                        future.setdefault(code, {'status': 'vigencia_futura', 'inicio': start.isoformat()})
+            elif end and end < reference:
+                # Código que só existia na redação vencida: informar o encerramento
+                # em vez de responder que ele nunca foi localizado.
+                for code, row in parse_cest_table(table, end)[0].items():
+                    if row['status'] == 'ativo' and end.isoformat() > closed.get(code, {}).get('encerrado_em', ''):
+                        closed[code] = {k: row[k] for k in ('descricao', 'ncm_sh', 'ncm_sh_texto_fonte')}
+                        closed[code].update(status='encerrado', encerrado_em=end.isoformat())
+            else:
+                found, later = parse_cest_table(table, reference)
+                for code, row in found.items():
+                    if code in rows: continue
+                    if row['status'] == 'ativo':
+                        if start: row['inicio'] = max(row.get('inicio', ''), start.isoformat())
+                        if end: row['fim'] = min(row.get('fim', '9999-12-31'), end.isoformat())
+                    rows[code] = row
+                for code, row in later.items(): future.setdefault(code, row)
+    for extra in (future, closed):
+        for code, row in extra.items(): rows.setdefault(code, row)
     if not 1000 <= len(rows) <= 1500: raise ValueError(f'Cobertura CEST inesperada: {len(rows)}')
     assert 'gaxetas' in rows['0100700']['descricao'].lower()
     assert rows['0302200']['descricao'] == 'Cerveja sem álcool em garrafa de vidro retornável'
