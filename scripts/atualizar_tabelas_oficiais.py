@@ -162,19 +162,21 @@ def cest_annexes(document):
     tabela. A vigência vem no parágrafo anterior ao título, nunca da cor ou classe.
     """
     annexes, pending = {}, []
-    for element in document.find_all(['p', 'table']):
+    for element in document.find_all(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table']):
         if element.find_parent('table'): continue
-        if element.name == 'p':
+        if element.name != 'table':
             pending.append(clean(element.get_text(' ', strip=True)))
             continue
         table, before, pending = element, pending, []  # só o texto entre esta tabela e a anterior
-        titles = [m[1] for t in before if (m := re.fullmatch(r'ANEXO ([IVXL]+)', t))]
+        titles = [m[1] for t in before if (m := re.match(r'ANEXO ([IVXL]+)\s*(?:[-–:.]|$)', t.upper()))]
         annex = titles[-1] if titles else None
         if annex == 'XXVII': break  # exemplos/exceções e retificações não são novos cadastros
         if annex not in ANEXOS_CEST: raise ValueError(f'Estrutura CEST mudou: tabela sem anexo conhecido ({annex})')
         start = end = None
         # O Anexo I vem depois do texto do convênio, que tem notas próprias das cláusulas.
-        notes = [] if annex == 'I' else [t for t in before if 'efeitos' in t.lower()]
+        # Nota de item, título ou cláusula fora da tabela não muda a vigência do anexo.
+        notes = [] if annex == 'I' else [t for t in before if 'efeitos' in t.lower()
+            and not re.search(r'\b(?:item|itens|título|cláusula|parágrafo)\b', t, re.I)]
         if len(notes) > 1: raise ValueError(f'Vigência ambígua no Anexo {annex}: {notes}')
         if notes:
             start, end = note_dates(notes[0])
