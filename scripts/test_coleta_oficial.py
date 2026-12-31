@@ -161,6 +161,30 @@ class VigenciaCestTest(unittest.TestCase):
         rows = coletor.parse_cest(pagina_cest([NOVA, ANTIGA], antes_i=nota), date(2027, 1, 1))
         self.assertEqual(rows['1300100']['status'], 'ativo')
 
+    def test_nota_de_varios_itens_vale_para_todos_os_citados(self):
+        # Trecho real do Anexo XVII: 49.8 e 49.9 revogados, com a redação anterior logo abaixo.
+        tabela = ('<table><tr><td>Revogado os itens 49.8 a 49.9 do Anexo XVII, efeitos a partir de 01.10.20.</td></tr>'
+            '<tr><td>49.8</td><td>REVOGADO</td><td></td><td></td></tr><tr><td>49.9</td><td>REVOGADO</td><td></td><td></td></tr>'
+            '<tr><td>Redação anterior acrescida os itens 49.8 a 49.9 ao Anexo XVII, efeitos de 01.03.20 A 30.09.20.</td></tr>'
+            '<tr><td>49.8</td><td>17.049.08</td><td>1902.1</td><td>Comum</td></tr>'
+            '<tr><td>49.9</td><td>17.049.09</td><td>1902.1</td><td>Sêmola</td></tr>'
+            '<tr><td>50.0</td><td>17.050.00</td><td>1905.90.10</td><td>Pães</td></tr>'
+            '<tr><td>Acrescidos os itens 60.5 e 60.7 ao Anexo XVII, efeitos a partir de 01.02.27.</td></tr>'
+            '<tr><td>60.5</td><td>17.060.05</td><td>1902.1</td><td>A</td></tr>'
+            '<tr><td>60.7</td><td>17.060.07</td><td>1902.1</td><td>B</td></tr>'
+            '<tr><td>61.0</td><td>17.061.00</td><td>1902.1</td><td>C</td></tr></table>')
+        rows, future = coletor.parse_cest_table(coletor.BeautifulSoup(tabela, 'html.parser').table, date(2026, 12, 31))
+        self.assertEqual({k: v['status'] for k, v in rows.items()},
+            {'1704908': 'revogado', '1704909': 'revogado', '1705000': 'ativo', '1706100': 'ativo'})
+        self.assertNotIn('inicio', rows['1706100'])
+        self.assertEqual(set(future), {'1706005', '1706007'})
+
+    def test_itens_citados_na_nota(self):
+        nota = 'Nova redação dada aos itens 49.2 ao 49.7do Anexo XVII pelo Conv. ICMS 72/20, efeitos a partir de 01.10.20.'
+        self.assertEqual([coletor.note_covers(nota, i) for i in ('49.1', '49.2', '49.5', '49.7', '49.10', '72.2')],
+            [False, True, True, True, False, False])
+        self.assertFalse(coletor.note_covers('Nova redação dada ao item 9.0, efeitos a partir de 01.10.20.', '10.0'))
+
     def test_recusa_pagina_sem_um_dos_anexos(self):
         with self.assertRaisesRegex(ValueError, 'Estrutura CEST mudou'):
             coletor.parse_cest(pagina_cest([ANTIGA], pular=('XX',)), date(2026, 12, 31))
