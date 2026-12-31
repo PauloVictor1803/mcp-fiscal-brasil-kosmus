@@ -4676,7 +4676,8 @@
         "2203.00.00"
       ],
       "ncm_sh_texto_fonte": "2203.00.00",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2021-06-01"
     },
     "0302200": {
       "descricao": "Cerveja sem álcool em garrafa de vidro retornável",
@@ -4735,7 +4736,8 @@
         "2202.91.00"
       ],
       "ncm_sh_texto_fonte": "2202.91.00",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2021-06-01"
     },
     "0302300": {
       "descricao": "Chope",
@@ -6391,6 +6393,7 @@
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
       "status": "ativo",
+      "inicio": "2019-07-01",
       "fim": "2026-12-31"
     },
     "1300504": {
@@ -6400,6 +6403,7 @@
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
       "status": "ativo",
+      "inicio": "2019-07-01",
       "fim": "2026-12-31"
     },
     "1300505": {
@@ -6409,6 +6413,7 @@
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
       "status": "ativo",
+      "inicio": "2019-07-01",
       "fim": "2026-12-31"
     },
     "1300600": {
@@ -7879,7 +7884,8 @@
         "1902.19.00"
       ],
       "ncm_sh_texto_fonte": "1902.19.00",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2020-10-01"
     },
     "1704904": {
       "descricao": "Outras massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de outro modo, que não contenham ovos, derivadas do trigo",
@@ -7887,7 +7893,8 @@
         "1902.19.00"
       ],
       "ncm_sh_texto_fonte": "1902.19.00",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2020-10-01"
     },
     "1704905": {
       "descricao": "Outras massas alimentícias do tipo grano duro, não cozidas, nem recheadas, nem preparadas de outro modo, que não contenham ovos",
@@ -7895,7 +7902,8 @@
         "1902.19.00"
       ],
       "ncm_sh_texto_fonte": "1902.19.00",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2020-10-01"
     },
     "1704906": {
       "descricao": "Massas alimentícias do tipo comum, não cozidas, nem recheadas, nem preparadas de outro modo, que contenham ovos, derivadas de farinha de trigo",
@@ -7903,7 +7911,8 @@
         "1902.11.00"
       ],
       "ncm_sh_texto_fonte": "1902.11.00",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2020-10-01"
     },
     "1704907": {
       "descricao": "Massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de outro modo, que contenham ovos, derivadas do trigo",
@@ -7911,15 +7920,8 @@
         "1902.11.00"
       ],
       "ncm_sh_texto_fonte": "1902.11.00",
-      "status": "ativo"
-    },
-    "1704909": {
-      "descricao": "Massas alimentícias do tipo sêmola, não cozidas, nem recheadas, nem preparadas de outro modo, que não contenham ovos, derivadas de farinha de trigo",
-      "ncm_sh": [
-        "1902.19.00"
-      ],
-      "ncm_sh_texto_fonte": "1902.19.00",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2020-10-01"
     },
     "1705000": {
       "descricao": "Pães industrializados, inclusive de especiarias, exceto panetones e bolo de forma",
@@ -8931,6 +8933,12 @@
       "status": "ativo",
       "inicio": "2023-05-01"
     },
+    "1704909": {
+      "status": "revogado"
+    },
+    "1704908": {
+      "status": "revogado"
+    },
     "1900100": {
       "descricao": "Tinta guache",
       "ncm_sh": [
@@ -9797,6 +9805,9 @@
       "ncm_sh_texto_fonte": "5601.21.10",
       "status": "ativo",
       "inicio": "2022-09-01"
+    },
+    "2003501": {
+      "status": "revogado"
     },
     "2100100": {
       "descricao": "Fogões de cozinha de uso doméstico e suas partes",
@@ -11425,7 +11436,8 @@
         "3307.20.10"
       ],
       "ncm_sh_texto_fonte": "3307.20.10",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2019-09-01"
     },
     "2801700": {
       "descricao": "Outros desodorantes (desodorizantes) corporais, exceto os classificados no CEST 28.017.01",
@@ -11451,7 +11463,8 @@
         "3307.20.90"
       ],
       "ncm_sh_texto_fonte": "3307.20.90",
-      "status": "ativo"
+      "status": "ativo",
+      "inicio": "2019-09-01"
     },
     "2801800": {
       "descricao": "Outros produtos de perfumaria ou de toucador preparados",
@@ -12126,7 +12139,7 @@
     },
     "quantidades": {
       "CFOP_TABLE": 619,
-      "CEST": 1052,
+      "CEST": 1054,
       "CST_ICMS": 20,
       "CSOSN_TABLE": 10,
       "ORIGENS": 9,
