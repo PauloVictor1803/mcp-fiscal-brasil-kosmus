@@ -152,6 +152,15 @@ def note_dates(text):
         end = datetime.strptime('.'.join(interval.groups()[3:]), '%d.%m.%y' if len(interval[6]) == 2 else '%d.%m.%Y').date()
     return start, end
 
+def note_covers(note, item):
+    """Diz se a nota de vários itens ("itens 49.8 a 49.9", "22.5 e 22.6") cita este item."""
+    cited = re.search(r'\bitens\b(.*?)(?:anexo|\bpel[oa]\b|efeitos|$)', note, re.I)
+    if not cited or not re.fullmatch(r'\d+\.\d+', item): return False
+    number = lambda text: tuple(map(int, text.split('.')))
+    for first, last in re.findall(r'(\d+\.\d+)(?:\s*(?:ao|a|até)\s*(\d+\.\d+))?', cited[1], re.I):
+        if number(first) <= number(item) <= number(last or first): return True
+    return False
+
 ANEXOS_CEST = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII',
     'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII', 'XXIV', 'XXV', 'XXVI']
 
@@ -187,20 +196,26 @@ def cest_annexes(document):
     return annexes
 
 def parse_cest_table(table, reference):
-    rows, future = {}, {}
-    note = ''
+    rows, future, expired, revoked = {}, {}, {}, set()
+    note, used = '', False
     for tr in table.find_all('tr'):
         cells = [clean(c.get_text(' ', strip=True)) for c in tr.find_all('td', recursive=False)]
         if len(cells) < 4 or not re.fullmatch(r'\d{2}\.\d{3}\.\d{2}', cells[1]):
-            if any('efeitos' in c.lower() or 'revogad' in c.lower() for c in cells): note = ' '.join(cells)
+            # Linha "49.9 | REVOGADO", sem o código: ele aparece só na redação anterior.
+            if len(cells) > 1 and re.fullmatch(r'\d+\.\d+', cells[0]) and cells[1].upper() == 'REVOGADO': revoked.add(cells[0])
+            if any('efeitos' in c.lower() or 'revogad' in c.lower() for c in cells): note, used = ' '.join(cells), False
             continue
         # Algumas linhas oficiais têm uma quinta célula vazia de formatação.
         if any(cells[4:]): raise ValueError(f'Colunas inesperadas CEST: {cells[1]}')
         code = cells[1].replace('.', '')
+        # A nota vale para a linha seguinte e, se citar vários itens, para todos eles.
+        if used and not note_covers(note, cells[0]): note = ''
+        used = True
         start, end = note_dates(note)
         no_effect = 'sem efeitos' in note.lower()
-        note = ''
-        if no_effect or (end and end < reference): continue
+        if no_effect or (end and end < reference):
+            expired.setdefault(cells[0], code)
+            continue
         if start and start > reference:
             future.setdefault(code, {'status': 'vigencia_futura', 'inicio': start.isoformat()})
             continue
@@ -219,6 +234,7 @@ def parse_cest_table(table, reference):
             # Erro tipográfico presente no próprio texto oficial: não inventar
             # prefixos nem substituir a consulta Siscomex existente.
             rows[code]['ncm_sh_requer_conferencia'] = True
+    for item in revoked & expired.keys(): rows.setdefault(expired[item], {'status': 'revogado'})
     return rows, future
 
 def parse_cest(document, reference):
