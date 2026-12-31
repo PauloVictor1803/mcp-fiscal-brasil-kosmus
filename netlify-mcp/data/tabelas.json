@@ -6241,7 +6241,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300101": {
       "descricao": "Medicamentos de referência - negativa, exceto para uso veterinário",
@@ -6250,7 +6251,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300102": {
       "descricao": "Medicamentos de referência - neutra, exceto para uso veterinário",
@@ -6259,7 +6261,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300200": {
       "descricao": "Medicamentos genérico - positiva, exceto para uso veterinário",
@@ -6268,7 +6271,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300201": {
       "descricao": "Medicamentos genérico - negativa, exceto para uso veterinário",
@@ -6277,7 +6281,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300202": {
       "descricao": "Medicamentos genérico - neutra, exceto para uso veterinário",
@@ -6286,7 +6291,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300300": {
       "descricao": "Medicamentos similar - positiva, exceto para uso veterinário",
@@ -6295,7 +6301,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300301": {
       "descricao": "Medicamentos similar - negativa, exceto para uso veterinário",
@@ -6304,7 +6311,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300302": {
       "descricao": "Medicamentos similar - neutra, exceto para uso veterinário",
@@ -6313,7 +6321,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300400": {
       "descricao": "Outros tipos de medicamentos - positiva, exceto para uso veterinário",
@@ -6322,7 +6331,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300401": {
       "descricao": "Outros tipos de medicamentos - negativa, exceto para uso veterinário",
@@ -6331,7 +6341,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300402": {
       "descricao": "Outros tipos de medicamentos - neutra, exceto para uso veterinário",
@@ -6340,7 +6351,8 @@
         "3004"
       ],
       "ncm_sh_texto_fonte": "3003 3004",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300500": {
       "descricao": "Preparações químicas contraceptivas de referência, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas - positiva.",
@@ -6349,7 +6361,8 @@
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
       "status": "ativo",
-      "inicio": "2019-07-01"
+      "inicio": "2019-07-01",
+      "fim": "2026-12-31"
     },
     "1300501": {
       "descricao": "Preparações químicas contraceptivas de referência, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas - negativa.",
@@ -6358,7 +6371,8 @@
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
       "status": "ativo",
-      "inicio": "2019-07-01"
+      "inicio": "2019-07-01",
+      "fim": "2026-12-31"
     },
     "1300502": {
       "descricao": "Preparações químicas contraceptivas genérico, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas – positiva.",
@@ -6367,7 +6381,8 @@
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
       "status": "ativo",
-      "inicio": "2019-07-01"
+      "inicio": "2019-07-01",
+      "fim": "2026-12-31"
     },
     "1300503": {
       "descricao": "Preparações químicas contraceptivas genérico, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas – negativa.",
@@ -6375,7 +6390,8 @@
         "3006.60.00"
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300504": {
       "descricao": "Preparações químicas contraceptivas similar, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas – positiva.",
@@ -6383,7 +6399,8 @@
         "3006.60.00"
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300505": {
       "descricao": "Preparações químicas contraceptivas similar, à base de hormônios, de outros produtos da posição 29.37 ou de espermicidas – negativa.",
@@ -6391,7 +6408,8 @@
         "3006.60.00"
       ],
       "ncm_sh_texto_fonte": "3006.60.00",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300600": {
       "descricao": "Provitaminas e vitaminas, naturais ou reproduzidas por síntese (incluídos os concentrados naturais), bem como os seus derivados utilizados principalmente como vitaminas, misturados ou não entre si, mesmo em quaisquer soluções - neutra",
@@ -6399,7 +6417,8 @@
         "2936"
       ],
       "ncm_sh_texto_fonte": "2936",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300700": {
       "descricao": "Preparações opacificantes (contrastantes) para exames radiográficos e reagentes de diagnóstico concebidos para serem administrados ao paciente - positiva",
@@ -6407,7 +6426,8 @@
         "3006.30"
       ],
       "ncm_sh_texto_fonte": "3006.30",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300701": {
       "descricao": "Preparações opacificantes (contrastantes) para exames radiográficos e reagentes de diagnóstico concebidos para serem administrados ao paciente - negativa",
@@ -6415,7 +6435,8 @@
         "3006.30"
       ],
       "ncm_sh_texto_fonte": "3006.30",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300800": {
       "descricao": "Antissoro, outras frações do sangue, produtos imunológicos modificados, mesmo obtidos por via biotecnológica, exceto para uso veterinário - positiva",
@@ -6423,7 +6444,8 @@
         "3002"
       ],
       "ncm_sh_texto_fonte": "3002",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300801": {
       "descricao": "Antissoro, outras frações do sangue, produtos imunológicos modificados, mesmo obtidos por via biotecnológica, exceto para uso veterinário - negativa",
@@ -6431,7 +6453,8 @@
         "3002"
       ],
       "ncm_sh_texto_fonte": "3002",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300900": {
       "descricao": "Vacinas e produtos semelhantes, exceto para uso veterinário - positiva;",
@@ -6439,7 +6462,8 @@
         "3002"
       ],
       "ncm_sh_texto_fonte": "3002",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1300901": {
       "descricao": "Vacinas e produtos semelhantes, exceto para uso veterinário - negativa;",
@@ -6447,7 +6471,8 @@
         "3002"
       ],
       "ncm_sh_texto_fonte": "3002",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1301000": {
       "descricao": "Curativos (pensos) adesivos e outros artigos com uma camada adesiva, impregnados ou recobertos de substâncias farmacêuticas - Lista Positiva",
@@ -6455,7 +6480,8 @@
         "3005.10.10"
       ],
       "ncm_sh_texto_fonte": "3005.10.10",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1301001": {
       "descricao": "Curativos (pensos) adesivos e outros artigos com uma camada adesiva, impregnados ou recobertos de substâncias farmacêuticas - Lista Negativa",
@@ -6463,7 +6489,8 @@
         "3005.10.10"
       ],
       "ncm_sh_texto_fonte": "3005.10.10",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1301100": {
       "descricao": "Algodão, atadura, esparadrapo, gazes, pensos, sinapismos, e outros, acondicionados para venda a retalho para usos medicinais, cirúrgicos ou dentários, não impregnados ou recobertos de substâncias farmacêuticas - Lista Neutra",
@@ -6471,7 +6498,8 @@
         "3005"
       ],
       "ncm_sh_texto_fonte": "3005",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1301200": {
       "descricao": "Luvas cirúrgicas e luvas de procedimento - neutra",
@@ -6481,7 +6509,8 @@
       ],
       "ncm_sh_texto_fonte": "4015.12.00 4015.19.00",
       "status": "ativo",
-      "inicio": "2022-05-02"
+      "inicio": "2022-05-02",
+      "fim": "2026-12-31"
     },
     "1301300": {
       "descricao": "Preservativo – neutra",
@@ -6489,7 +6518,8 @@
         "4014.10.00"
       ],
       "ncm_sh_texto_fonte": "4014.10.00",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1301400": {
       "descricao": "Seringas, mesmo com agulhas - neutra",
@@ -6497,7 +6527,8 @@
         "9018.31"
       ],
       "ncm_sh_texto_fonte": "9018.31",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1301500": {
       "descricao": "Agulhas para seringas - neutra",
@@ -6505,7 +6536,8 @@
         "9018.32.1"
       ],
       "ncm_sh_texto_fonte": "9018.32.1",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1301600": {
       "descricao": "Contraceptivos (dispositivos intrauterinos - DIU) - neutra",
@@ -6514,7 +6546,8 @@
         "9018.90.99"
       ],
       "ncm_sh_texto_fonte": "3926.90.90 9018.90.99",
-      "status": "ativo"
+      "status": "ativo",
+      "fim": "2026-12-31"
     },
     "1400100": {
       "descricao": "Objetos de vidro para serviço de mesa ou de cozinha",
@@ -12071,12 +12104,12 @@
   },
   "metadata": {
     "validacao": "aprovada",
-    "data_referencia": "2026-12-29",
+    "data_referencia": "2026-12-31",
     "natureza": "consulta de referência documental; não define enquadramento tributário",
     "fontes": {
       "cest.html": {
         "url": "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18",
-        "sha256": "ae6540b124d1be3653d8ec46ce98be0de93c07d8cd457f1107d0cafe90f0d23a"
+        "sha256": "2a32e4d2fc46a50d7d07ee777ce8eb5576dac7f297e54ab1b66f2a97edf9a2d1"
       },
       "cfop_consolidado.html": {
         "url": "https://www.confaz.fazenda.gov.br/legislacao/ajustes/sinief/cfop_cvsn_1-6.24/",
