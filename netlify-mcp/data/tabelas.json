@@ -8783,10 +8783,10 @@
       "status": "ativo",
       "inicio": "2023-05-01"
     },
-    "1704909": {
+    "1704908": {
       "status": "revogado"
     },
-    "1704908": {
+    "1704909": {
       "status": "revogado"
     },
     "1900100": {
@@ -12110,7 +12110,7 @@
   },
   "metadata": {
     "validacao": "aprovada",
-    "data_referencia": "2027-01-01",
+    "data_referencia": "2027-01-02",
     "natureza": "consulta de referência documental; não define enquadramento tributário",
     "fontes": {
       "cest.html": {
